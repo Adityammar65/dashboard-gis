@@ -49,7 +49,7 @@ class SetelUlangKataSandiController extends Controller
             'Reset Kata Sandi Diminta',
             'akun',
             "Permintaan reset kata sandi untuk username {$username} menunggu persetujuan.",
-            $username
+            $user->id_user
         );
 
         if ($notif) {

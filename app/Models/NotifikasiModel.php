@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class NotifikasiModel extends Model
 {
@@ -16,4 +17,14 @@ class NotifikasiModel extends Model
         'updated_by',
         'reset_request_id',
     ];
+
+    public function updatedByUser(): BelongsTo
+    {
+        return $this->belongsTo(UserModel::class, 'updated_by', 'id_user');
+    }
+
+    public function getUpdatedByUserAttribute(): ?string
+    {
+        return $this->updatedByUser?->username;
+    }
 }

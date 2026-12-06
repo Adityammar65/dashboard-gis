@@ -158,7 +158,7 @@ class AutentikasiController extends Controller
             'Ubah Username Diminta',
             'akun',
             "Permintaan ubah username {$userSaatIni} → {$userBaru} menunggu persetujuan.",
-            $userSaatIni
+            $user->id_user
         );
 
         if ($notif) {
@@ -215,7 +215,7 @@ class AutentikasiController extends Controller
             'Ubah Kata Sandi Diminta',
             'akun',
             "Permintaan ubah kata sandi untuk username {$userSaatIni} menunggu persetujuan.",
-            $userSaatIni
+            $user->id_user
         );
 
         if ($notif) {
@@ -313,7 +313,7 @@ class AutentikasiController extends Controller
                 'Ubah Username Diminta',
                 'akun',
                 "Permintaan ubah username {$userSaatIni} → {$userBaru} menunggu persetujuan.",
-                $userSaatIni
+                $user->id_user
             );
 
             if ($notif) {
@@ -336,7 +336,7 @@ class AutentikasiController extends Controller
                 'Ubah Kata Sandi Diminta',
                 'akun',
                 "Permintaan ubah kata sandi untuk username {$userSaatIni} menunggu persetujuan.",
-                $userSaatIni
+                $user->id_user
             );
 
             if ($notif) {

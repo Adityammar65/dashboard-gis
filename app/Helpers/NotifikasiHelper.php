@@ -89,7 +89,7 @@ class NotifikasiHelper
         try {
             if ($diperbaruiOleh === null || $diperbaruiOleh === '') {
                 try {
-                    $diperbaruiOleh = session('username');
+                    $diperbaruiOleh = session('user_id') ?? \App\Models\UserModel::where('username', session('username'))->value('id_user');
                 } catch (\Throwable $e) {
                     $diperbaruiOleh = null;
                 }

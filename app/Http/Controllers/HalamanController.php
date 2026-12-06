@@ -596,7 +596,12 @@ class HalamanController extends Controller
 
     public function Notifikasi()
     {
-        $notifikasi = NotifikasiModel::orderByRaw("CASE WHEN status = 'belum_dibaca' THEN 0 ELSE 1 END")->orderByDesc('id')->limit(100)->get();
+        $notifikasi = NotifikasiModel::with('updatedByUser:id_user,username')
+            ->orderByRaw("CASE WHEN status = 'belum_dibaca' THEN 0 ELSE 1 END")
+            ->orderByDesc('id')
+            ->limit(100)
+            ->get()
+            ->map(fn($n) => $n->append('updated_by_user'));
         return Inertia::render('Notifikasi', [
             'notifikasi' => $notifikasi,
         ]);
@@ -606,7 +611,7 @@ class HalamanController extends Controller
 
     public function DetailNotifikasi($id)
     {
-        $notifikasi = NotifikasiModel::findOrFail($id);
+        $notifikasi = NotifikasiModel::with('updatedByUser:id_user,username')->findOrFail($id);
         if ($notifikasi->status === 'belum_dibaca') {
             $notifikasi->update(['status' => 'dibaca']);
             $notifikasi->refresh();
