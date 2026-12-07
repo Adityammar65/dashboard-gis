@@ -186,13 +186,13 @@ export default function DetailONT({ ont }) {
                                 </div>
                             </div>
 
-                            {ont?.updated_by && (
+                            {ont?.nama_petugas && (
                                 <div>
                                     <p className="font-semibold text-gray-800 dark:text-night-200">
                                         Diperbarui oleh
                                     </p>
                                     <p className="mt-1 text-gray-600 dark:text-night-300">
-                                        {ont.updated_by}
+                                        {ont.nama_petugas}
                                     </p>
                                 </div>
                             )}

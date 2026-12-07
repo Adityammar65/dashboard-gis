@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
         $hasUpdatedBy = Schema::hasColumn('notifikasi', 'updated_by');
@@ -16,6 +19,7 @@ return new class extends Migration
                 $table->string('updated_by', 40)->nullable()->after('pesan');
             });
         } else {
+            // Map existing usernames to user IDs before adding constraint
             DB::table('notifikasi')
                 ->join('user', 'notifikasi.updated_by', '=', 'user.username')
                 ->update(['notifikasi.updated_by' => DB::raw('user.id_user')]);
@@ -43,6 +47,9 @@ return new class extends Migration
         });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
         Schema::table('notifikasi', function (Blueprint $table) {

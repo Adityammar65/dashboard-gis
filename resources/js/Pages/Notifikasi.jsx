@@ -73,7 +73,8 @@ export default function Notifikasi({ notifikasi = [] }) {
     const renderRow = (item) => {
         const isUnread = item.status === "belum_dibaca";
         const { Icon, circle } = getNotifikasiVisual(item);
-        const actor = item.updated_by_user || item.username || item.actor || null;
+        const actorValue = item.updated_by_user || item.username || item.actor || null;
+        const actor = typeof actorValue === "string" ? actorValue : actorValue?.username ?? null;
         const aksiLabel = String(item.jenis || "").includes("Ditambahkan")
             ? "Ditambahkan"
             : String(item.jenis || "").includes("Dihapus")

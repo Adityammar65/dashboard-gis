@@ -388,15 +388,13 @@ export default function Dashboard() {
                                                     >
                                                         {item.wilayah}{(item.kecamatan || item.area) ? ` • ${item.kecamatan || item.area}` : ""}{item.kelurahan ? ` • ${item.kelurahan}` : ""}
                                                     </p>
-                                                    {item.updated_by && (
-                                                        <p className="mt-0.5 flex items-center gap-1 truncate text-gray-500 dark:text-night-400">
-                                                            <FaUser size={9} className="shrink-0 text-gray-400 dark:text-night-500" />
-                                                            <span className="truncate max-w-[140px] inline-block align-bottom">{item.updated_by}</span>
-                                                            <span className={`ml-1 shrink-0 text-[10px] font-semibold ${isBaru ? "text-emerald-600 dark:text-emerald-300" : "text-amber-600 dark:text-amber-300"}`}>
-                                                                {isBaru ? "Ditambahkan" : "Diperbarui"}
-                                                            </span>
-                                                        </p>
-                                                    )}
+                                                    <p className="mt-0.5 flex items-center gap-1 truncate text-gray-500 dark:text-night-400">
+                                                        <FaUser size={9} className="shrink-0 text-gray-400 dark:text-night-500" />
+                                                        <span className="truncate max-w-[140px] inline-block align-bottom">{item.nama_petugas ?? '-'}</span>
+                                                        <span className={`ml-1 shrink-0 text-[10px] font-semibold ${isBaru ? "text-emerald-600 dark:text-emerald-300" : "text-amber-600 dark:text-amber-300"}`}>
+                                                            {isBaru ? "Ditambahkan" : "Diperbarui"}
+                                                        </span>
+                                                    </p>
                                                 </div>
                                             </div>
                                             <div className="text-right shrink-0 ml-3">

@@ -84,7 +84,8 @@ export default function DetailNotifikasi({ notifikasi, resetRequest = null }) {
     const { Icon, circle } = getNotifikasiVisual(item || {});
     const { summary, changes, details } = useMemo(() => parsePesan(item?.pesan), [item]);
     const belumDibaca = item?.status === "belum_dibaca";
-    const actor = item?.updated_by_user || item?.username || item?.actor || null;
+    const actorValue = item?.updated_by_user || item?.username || item?.actor || null;
+    const actor = typeof actorValue === "string" ? actorValue : actorValue?.username ?? null;
     const aksiLabel = String(item?.jenis || "").includes("Ditambahkan")
         ? "Ditambahkan"
         : String(item?.jenis || "").includes("Dihapus")

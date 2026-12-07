@@ -98,11 +98,11 @@ class HalamanController extends Controller
         ];
 
         $recentTiang = TiangModel::query()
-            ->select(['kode_tiang as id', 'kode_tiang as kode', 'wilayah', 'kecamatan', 'kelurahan', 'status', 'nama_petugas', 'updated_by', 'created_at', 'updated_at'])
+            ->select(['kode_tiang as id', 'kode_tiang as kode', 'wilayah', 'kecamatan', 'kelurahan', 'status', 'nama_petugas', 'created_at', 'updated_at'])
             ->orderByDesc('updated_at')->orderByDesc('kode_tiang')->limit(5)->get()
             ->map(fn($r) => array_merge($r->toArray(), ['type' => 'tiang']));
         $recentOnt = ONTModel::query()
-            ->select(['kode_ont as id', 'kode_ont as kode', 'wilayah', 'kecamatan', 'kelurahan', 'status', 'nama_petugas', 'updated_by', 'created_at', 'updated_at'])
+            ->select(['kode_ont as id', 'kode_ont as kode', 'wilayah', 'kecamatan', 'kelurahan', 'status', 'nama_petugas', 'created_at', 'updated_at'])
             ->orderByDesc('updated_at')->orderByDesc('kode_ont')->limit(5)->get()
             ->map(fn($r) => array_merge($r->toArray(), ['type' => 'ont']));
         $recentAssets = $recentTiang->concat($recentOnt)->sortByDesc('updated_at')->take(5)->values();

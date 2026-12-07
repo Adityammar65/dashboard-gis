@@ -236,7 +236,7 @@ export default function DetailTiang({ tiang }) {
 
                             </div>
 
-                            {tiang?.updated_by && (
+                            {tiang?.nama_petugas && (
                                 <div>
 
                                     <p className="font-semibold text-gray-800 dark:text-night-200">
@@ -244,7 +244,7 @@ export default function DetailTiang({ tiang }) {
                                     </p>
 
                                     <p className="mt-1 text-gray-600 dark:text-night-300">
-                                        {tiang.updated_by}
+                                        {tiang.nama_petugas}
                                     </p>
 
                                 </div>

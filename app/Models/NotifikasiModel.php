@@ -25,6 +25,6 @@ class NotifikasiModel extends Model
 
     public function getUpdatedByUserAttribute(): ?string
     {
-        return $this->updatedByUser?->username;
+        return $this->getRelationValue('updatedByUser')?->username;
     }
 }
